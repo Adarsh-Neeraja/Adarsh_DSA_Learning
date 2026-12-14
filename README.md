@@ -1,25 +1,32 @@
-# DSA
+# DSA Notes — patterns, not problems
 
-Pattern notes, solutions and mistake log. Striver's A2Z as the spine, Kunal's bootcamp as the
-lookup when a topic doesn't click. Java.
+**Adarsh · Java · Striver A2Z**
+One note per *pattern*; individual problems live as sections inside them.
 
-**Read the notes:** https://adarsh-neeraja.github.io/Adarsh_DSA_Learning/ *(replace with your username once Pages is on)*
+| | |
+| :-- | :-- |
+| **Patterns** | 2 / ~35 |
+| **Problems** | 2 |
+| **Due for review** | 2 |
 
-## Layout
-```
-index.html                     front page — pattern list, status, review dates
-note.css  note.js              shared chassis: all styling + the stepper engine
-_template.html                 copy this to start a new pattern note
-patterns/NN-topic/name.html    one page per pattern; problems are cards inside
-src/<topic>/Name.java          runnable solutions
-mistakes.md                    my failure modes, newest last
-java-for-dsa.md                the Java subset DSA actually uses
-```
+---
 
-## Turning on GitHub Pages
-Settings → Pages → Source: **Deploy from a branch** → `main` / `/ (root)` → Save.
-Live in about a minute at `https://<username>.github.io/dsa/`.
+## 🔢 01 · Basic Math
+*Digits, divisibility, number-theory warm-ups.*
 
-## The rule
-One page per **pattern**, not per problem. Five problems solved = one page updated.
-Notes are written *after* solving, from memory — never while watching.
+- [Reverse a Number — `rev*10 + digit`](patterns/01-basic-math/reverse-number.md) · ⏳ review 15 Dec
+
+## 🔁 03 · Recursion
+*Base for backtracking, trees, graphs, DP.*
+
+- [Take / Skip — Subsets & Subsequences](patterns/03-recursion/take-skip-subsets.md) · ⏳ review 14 Dec
+
+---
+
+### Not started
+- `01 · Arrays` — two pointers, sliding window
+- `04 · Backtracking` — permutations, subset-sum, combination sum
+
+---
+
+📄 [mistakes.md](mistakes.md) · [java-for-dsa.md](java-for-dsa.md) · updated 14 Dec 2026
