@@ -1,73 +1,40 @@
-# <Pattern Name> — <one-line hook>
+# <Pattern Name>
 
-`Pattern ## · <Topic>`  ·  solved <date>  ·  review **<d1> → <d2> → <d3>**
-
----
-
-## 🎯 How I know it's this
-
-> *"<trigger phrase>"* · *"<another>"*
-
-- <the structural tell that points at this pattern>
-  - <the mechanical consequence>
-
-> <the one-line reframing / shortcut idea>
+> **When I reach for it** — <the trigger / structural tell>
+> **Core move** — <the recurrence / trick in one line>
 
 ---
 
-## 💡 Idea
+## <Problem title> · <source, e.g. LC 9>
 
-<core move in 1–2 sentences, with the key line of code in a block>
+`solved <date> · review <d1> → <d2> → <d3>`
 
-```
-<key recurrence / formula>
-```
+**Problem.** <1–2 line restatement, in my own words>
 
----
+**How I solved it.** <the idea / approach I took>
 
-## 🔁 Trace — `<example input>`
-
-```
-<ASCII table or tree showing the mechanism step by step>
-```
-
-<one line naming what the diagram proves>
-
----
-
-## ✅ Reference solution
+**My code**
 
 ```java
-<the accepted code>
+<the code I actually wrote>
 ```
 
----
+**🐞 Where I slipped → fix.**
+- <the mistake I made in the logic and how I corrected it>
+- <write "— clean run this time" if there was none>
 
-## 🐞 Bugs waiting here
+**Why it works.**
+<short reasoning — add an ASCII trace in a fenced block only if the mechanism is invisible>
 
-**01 · <name>**
-<what goes wrong and why>
-→ *symptom:* <what I'd observe>.
+`Time O(?) · Space O(?)` — edge cases: <the ones that actually bite>
 
----
+<details>
+<summary>↗ related problems (I follow Striver — open only when revisiting)</summary>
 
-## 🧪 Tests that matter
+- [LC ## · name](url) — <relation>
 
-| input | expect | why it's in the list |
-| :-- | :-- | :-- |
-| `<x>` | `<y>` | <reason it can fail> |
-
----
-
-## ⏱ Complexity
-
-| | value | why |
-| :-- | :-- | :-- |
-| **Time**  | `O(?)` | <why> |
-| **Space** | `O(?)` | <why> |
+</details>
 
 ---
 
-## → Next
-
-- [LC ## · <name>](<url>) — <relation>
+<!-- next problem under the SAME pattern goes here as another "## ..." block -->

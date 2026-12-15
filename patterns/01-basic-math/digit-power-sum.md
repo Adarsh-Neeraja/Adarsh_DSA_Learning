@@ -1,101 +1,52 @@
-# Digit-Power Sum — Armstrong check
+# Digit-Power Sum
 
-`Pattern 01 · Basic Math`  ·  solved 15 Dec  ·  review **16 Dec → 22 Dec → 14 Jan**
-
----
-
-## 🎯 How I know it's this
-
-> *"Armstrong number"* · *"sum of each digit raised to the power…"* · *"narcissistic number"*
-
-- peel every digit, apply **the same function** to each, **accumulate**, compare to `n`
-  - here the function is `digit ^ (number of digits)`
-- I need the **digit count** up front → `floor(log10(n)) + 1`
-
-> Same peel loop as [reverse a number](reverse-number.md), but I *sum f(digit)* instead of *building a new number*.
+> **When I reach for it** — peel every digit, apply the *same* function to each, accumulate, compare to `n` (Armstrong / narcissistic numbers).
+> **Core move** — digit count = `floor(log10(n)) + 1`, then `sum += digit ^ power` per peeled digit.
 
 ---
 
-## 💡 Idea
+## Armstrong Number
 
-Count the digits once, then fold each digit's power into a running sum.
+`solved 15 Dec · review 16 Dec → 22 Dec → 14 Jan`
 
-```
-power = floor(log10(n)) + 1          // how many digits
-sum  += (digit) ^ power              // for each peeled digit
-return sum == n
-```
+**Problem.** Return true if `n` equals the sum of its own digits each raised to the power of the digit count (e.g. `153 = 1³ + 5³ + 3³`).
 
----
+**How I solved it.** Found the number of digits with `log10`, then peeled each digit and added `digit^power` to a running sum, comparing `sum == n` at the end.
 
-## 🔁 Trace — `n = 153`
-
-```
- power = floor(log10 153) + 1 = 2 + 1 = 3
-
- peel   term            sum
- ──────────────────────────
-  3     3^3 = 27         27
-  5     5^3 = 125       152
-  1     1^3 = 1         153
- ──────────────────────────
- sum (153) == n (153)  →  true  ✅
-```
-
----
-
-## ✅ Reference solution
+**My code** — runnable: [`src/basic_math/DigitPowerSum.java`](../../src/basic_math/DigitPowerSum.java)
 
 ```java
 public boolean isArmstrong(int n) {
-    int sum = 0, temp = n;
-    int power = (int) Math.floor(Math.log10(n)) + 1;   // digit count
+    int armst_num = 0, temp = n;
+    int power = (int) Math.floor(Math.log10(n)) + 1;
     while (temp > 0) {
-        int d = temp % 10;
-        sum += (int) Math.pow(d, power);
+        armst_num += Math.pow(temp % 10, power);
         temp /= 10;
     }
-    return n == sum;
+    return n == armst_num;
 }
 ```
 
----
+**🐞 Where I slipped → fix.**
+- `Math.log10(0)` is `-Infinity`, so `n = 0` (or negatives) breaks the digit count. Special-case `n == 0` and reject negatives.
+- `Math.pow` returns a `double` and computes in floating point — `Math.pow(5,3)` can come back `124.9999…`, and the implicit cast into `int` truncates to `124`. For larger digits/powers, swap in an integer power loop (`r *= d`) to be safe.
 
-## 🐞 Bugs waiting here
+**Why it works.**
 
-**01 · `log10` of 0 (or negative)**
-`Math.log10(0)` is `-Infinity` → `power` becomes a huge negative int, loop logic breaks. `n <= 0` never had a valid digit count. Special-case `n == 0` (it's trivially Armstrong) and reject negatives.
-→ *symptom:* `0` or `-153` crash / return wrong, while `153` is fine.
+```
+n = 153, power = floor(log10 153)+1 = 3
+ peel 3 → 3³ = 27  → sum = 27
+ peel 5 → 5³ = 125 → sum = 152
+ peel 1 → 1³ = 1   → sum = 153
+ sum (153) == n (153) → true
+```
 
-**02 · `Math.pow` returns a `double`**
-It computes in floating point, so `Math.pow(5,3)` can come back as `124.99999…`; the `(int)` cast then **truncates to 124**. For big digits/powers this silently loses 1. Safer: an integer power loop (`for … r *= d`).
-→ *symptom:* a known Armstrong number occasionally reported `false` for no visible reason.
+`Time O(log₁₀ n) · Space O(1)` — edge cases: `5` (single digit, power 1), `9474` (stresses pow precision), `0`.
 
----
-
-## 🧪 Tests that matter
-
-| input  | expect | why it's in the list                                  |
-| :----- | :----- | :---------------------------------------------------- |
-| `153`  | `true` | classic 3-digit Armstrong                             |
-| `9474` | `true` | 4-digit — stresses the `Math.pow` precision (Bug 02)  |
-| `123`  | `false`| plain non-Armstrong                                   |
-| `5`    | `true` | single digit — `5^1 == 5`, power must be `1`          |
-| `0`    | `true` | **`log10(0)` trap** (Bug 01) — needs its own guard    |
-
----
-
-## ⏱ Complexity
-
-| | value | why |
-| :-- | :-- | :-- |
-| **Time**  | `O(log₁₀ n)` | one pass, once per digit |
-| **Space** | `O(1)`       | a sum + a counter        |
-
----
-
-## → Next
+<details>
+<summary>↗ related problems (I follow Striver — open only when revisiting)</summary>
 
 - [Reverse a Number](reverse-number.md) — same peel loop, builds a number instead
-- [LC 202 · Happy Number](https://leetcode.com/problems/happy-number/) — peel + sum of squares, with cycle detection
-- [LC 9 · Palindrome Number](https://leetcode.com/problems/palindrome-number/) — peel + rebuild
+- [LC 202 · Happy Number](https://leetcode.com/problems/happy-number/) — peel + sum of squares + cycle detection
+
+</details>

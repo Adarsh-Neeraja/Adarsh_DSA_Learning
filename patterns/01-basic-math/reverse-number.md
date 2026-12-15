@@ -1,54 +1,24 @@
-# Reverse a Number — `rev*10 + digit`
+# Reverse a Number
 
-`Pattern 01 · Basic Math`  ·  solved 14 Dec  ·  review **15 Dec → 21 Dec → 13 Jan**
-
----
-
-## 🎯 How I know it's this
-
-> *"reverse the digits"* · *"is it a **palindrome**"* · *"sum / count of digits"*
-
-- I need to walk digits **right-to-left** and rebuild a number
-  - pair `temp % 10` (peel last digit) with `temp /= 10` (drop it)
-
-> **Palindrome** = reverse the whole number, then check `rev == n`. No strings needed.
+> **When I reach for it** — reverse the digits, check a palindrome, or sum/count digits.
+> **Core move** — peel the last digit with `% 10`, drop it with `/ 10`, rebuild via `rev = rev*10 + digit`.
 
 ---
 
-## 💡 Idea
+## Palindrome Number · LC 9
 
-Peel the last digit with `% 10`, shove it onto `rev` as a new units place:
+`solved 14 Dec · review 15 Dec → 21 Dec → 13 Jan`
 
-```
-rev = rev * 10 + digit
-```
+**Problem.** Given an integer `n`, return true if it reads the same forwards and backwards.
 
-Each digit already in `rev` slides up one place.
+**How I solved it.** Reversed the whole number digit by digit into `rev`, then compared `rev == n`. No string conversion.
 
----
-
-## 🔁 Trace — `n = 121`
-
-```
- step   peel   rev  = rev*10 + digit      rev
- ────────────────────────────────────────────
-  1      1      0   =   0*10 + 1    →       1
-  2      2      1   =   1*10 + 2    →      12
-  3      1     12   =  12*10 + 1    →     121
- ────────────────────────────────────────────
- rev (121) == n (121)  →  true  ✅
-```
-
-The `*10` is what shifts every stored digit left; the fresh digit lands in the ones place.
-
----
-
-## ✅ Reference solution
+**My code** — runnable: [`src/basic_math/ReverseNumber.java`](../../src/basic_math/ReverseNumber.java)
 
 ```java
 public boolean isPalindrome(int n) {
     int rev = 0, temp = n;
-    while (temp > 0) {          // note: > 0, not != 0  (see Bug 02)
+    while (temp > 0) {
         rev = rev * 10 + temp % 10;
         temp /= 10;
     }
@@ -56,45 +26,28 @@ public boolean isPalindrome(int n) {
 }
 ```
 
----
+**🐞 Where I slipped → fix.**
+- Keep the condition `temp > 0`, not `temp != 0`. With `> 0`, a negative `n` skips the loop, `rev` stays `0`, and `0 == n` is false — so negatives correctly return false for free. Switching to `!= 0` would make `-121` look like a palindrome.
+- `int rev` can overflow for very large numbers (fine for LC 9's range, but LC 7 Reverse Integer needs `long` + a clamp).
 
-## 🐞 Bugs waiting here
+**Why it works.**
 
-> Neither bit my `121` run, but they strike the moment inputs get real.
+```
+n = 121
+ peel 1 → rev = 0*10 + 1  =   1
+ peel 2 → rev = 1*10 + 2  =  12
+ peel 1 → rev = 12*10 + 1 = 121
+ rev (121) == n (121) → true
+```
 
-**01 · Overflow on a big reverse**
-`int rev` silently wraps past `2^31 − 1`. Reversing `1463847412` overflows mid-loop → garbage. Fine for LC 9's constraints, but **LC 7 Reverse Integer** needs `long` + clamp, or reverse only *half* the digits.
-→ *symptom:* correct for small cases, wrong / negative for huge inputs.
+The `*10` shifts every stored digit left; the fresh digit lands in the ones place.
 
-**02 · Negatives slip through the guard**
-`while (temp > 0)` quietly does double duty: for `n < 0` the loop never runs, `rev` stays `0`, so `0 == n` is false — negatives return false **for free**. Switch to `temp != 0` and you lose that; a lone `-121` would then look palindromic.
-→ *symptom:* `-121` reported as palindrome after a "harmless" condition tweak.
+`Time O(log₁₀ n) · Space O(1)` — edge cases: `10` (trailing zero → false), `0` (loop skipped → true), negatives.
 
----
+<details>
+<summary>↗ related problems (I follow Striver — open only when revisiting)</summary>
 
-## 🧪 Tests that matter
+- [LC 7 · Reverse Integer](https://leetcode.com/problems/reverse-integer/) — same loop, must handle overflow
+- [LC 9 · Palindrome Number](https://leetcode.com/problems/palindrome-number/)
 
-| input  | expect | why it's in the list                                   |
-| :----- | :----- | :----------------------------------------------------- |
-| `121`  | `true` | odd length, the happy path                             |
-| `123`  | `false`| plain non-palindrome                                   |
-| `10`   | `false`| **trailing zero** — `rev` becomes `1`, loses leading 0 |
-| `0`    | `true` | `temp > 0` skips the loop, `rev = 0`, `0 == 0` holds   |
-| `-121` | `false`| **negative** — caught by the `> 0` guard (Bug 02)      |
-
----
-
-## ⏱ Complexity
-
-| | value | why |
-| :-- | :-- | :-- |
-| **Time**  | `O(log₁₀ n)` | one pass, once per digit |
-| **Space** | `O(1)`       | two int accumulators     |
-
----
-
-## → Next
-
-- [LC 9 · Palindrome Number](https://leetcode.com/problems/palindrome-number/) — this exact check
-- [LC 7 · Reverse Integer](https://leetcode.com/problems/reverse-integer/) — same loop, **must** handle overflow
-- [LC 258 · Add Digits](https://leetcode.com/problems/add-digits/) — digit peeling, no reverse
+</details>

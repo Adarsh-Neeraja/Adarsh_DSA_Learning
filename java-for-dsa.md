@@ -17,6 +17,8 @@ Only what DSA actually uses. Add a row every time I hit a syntax wall.
 - **`s += c` in a loop** is O(n²) because String is immutable → `StringBuilder`.
 - **`cur.remove(int)`** on a `List<Integer>` removes by *index*, not by value. Use `remove(Integer.valueOf(x))` for value.
 - **Shared mutable list** passed down a recursion → store `new ArrayList<>(cur)`, never `cur`.
+- **`-n` overflows for `Integer.MIN_VALUE`** — there's no `+2147483648` in an `int`, so `-MIN_VALUE` wraps back to `MIN_VALUE`. Widen first (`long N = n; N = -N;`) or use the `-(n+1)` trick before negating. (Pow(x, n).)
+- **`double` is IEEE-754, not a Java quirk** — ~15–16 significant digits, every `*` rounds, same in C/JS/Python. The *algorithm shape* controls how much drift piles up: for `x^n`, **square the partial result, not the base** — repeatedly squaring the base compounds its rounding error and can miss a 1e-5 tolerance when `x ≈ ±1` and `|n|` is huge.
 
 ## Boilerplate
 ```java
