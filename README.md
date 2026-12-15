@@ -1,7 +1,7 @@
-# DSA Notes — patterns, not problems
+# DSA Notes
 
 **Adarsh · Java · Striver A2Z**
-One note per *pattern*; individual problems live as sections inside them.
+One note per *problem*, named after the question; the pattern is noted inside each file.
 
 | | |
 | :-- | :-- |
@@ -14,17 +14,17 @@ One note per *pattern*; individual problems live as sections inside them.
 ## 🔢 01 · Basic Math
 *Digits, divisibility, number-theory warm-ups.*
 
-- [Reverse a Number — `rev*10 + digit`](patterns/01-basic-math/reverse-number.md) · ⏳ review 15 Dec
-- [Digit-Power Sum — Armstrong check](patterns/01-basic-math/digit-power-sum.md) · ⏳ review 16 Dec
-- [Divisor Enumeration — proper-divisor sum](patterns/01-basic-math/divisors.md) · ⏳ review 16 Dec
+- [Palindrome Number — reverse digits, `rev*10 + digit`](patterns/01-basic-math/palindrome-number.md) · ⏳ review 15 Dec
+- [Armstrong Number — digit-power sum](patterns/01-basic-math/armstrong-number.md) · ⏳ review 16 Dec
+- [Perfect Number — proper-divisor sum](patterns/01-basic-math/perfect-number.md) · ⏳ review 16 Dec
 - [Largest Digit — peel `% 10`, track max](patterns/01-basic-math/largest-digit.md) · ⏳ review 16 Dec
-- [Prime Check — trial-divide odds to `√n`](patterns/01-basic-math/prime-check.md) · ⏳ review 16 Dec
-- [Fast Exponentiation — halve exponent, square base](patterns/01-basic-math/fast-exponentiation.md) · ⏳ review 16 Dec
+- [Check for Prime — trial-divide odds to `√n`](patterns/01-basic-math/check-for-prime.md) · ⏳ review 16 Dec
+- [Pow(x, n) — fast exponentiation, halve & square](patterns/01-basic-math/pow-x-n.md) · ⏳ review 16 Dec
 
 ## 🔁 03 · Recursion
 *Base for backtracking, trees, graphs, DP.*
 
-- [Linear Recursion — `f(n) = n ∘ f(n-1)`](patterns/03-recursion/linear-recursion.md) · ⏳ review 16 Dec
+- [Factorial — linear recursion, `f(n) = n · f(n-1)`](patterns/03-recursion/factorial.md) · ⏳ review 16 Dec
 
 ---
 

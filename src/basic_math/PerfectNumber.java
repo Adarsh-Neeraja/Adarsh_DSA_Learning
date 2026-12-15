@@ -1,8 +1,8 @@
 package basic_math;
 
-// Note: patterns/01-basic-math/divisors.md
+// Note: patterns/01-basic-math/perfect-number.md
 // Run: click "Run" above main() (needs the Extension Pack for Java).
-public class Divisors {
+public class PerfectNumber {
 
     // LC 507 · Perfect Number
     public boolean isPerfect(int n) {
@@ -15,7 +15,7 @@ public class Divisors {
     }
 
     public static void main(String[] args) {
-        Divisors s = new Divisors();
+        PerfectNumber s = new PerfectNumber();
         int[] tests = { 6, 28, 12, 1, 0 };     // edge cases from the note
         for (int n : tests) {
             System.out.println(n + " -> " + s.isPerfect(n));

@@ -1,8 +1,8 @@
 package basic_math;
 
-// Note: patterns/01-basic-math/fast-exponentiation.md
+// Note: patterns/01-basic-math/pow-x-n.md
 // Run: click "Run" above main() (needs the Extension Pack for Java).
-public class FastExponentiation {
+public class PowXN {
 
     // LC 50 · Pow(x, n) — iterative binary exponentiation (my code, with the return-ans fix)
     public double myPow(double x, int n) {
@@ -37,7 +37,7 @@ public class FastExponentiation {
     }
 
     public static void main(String[] args) {
-        FastExponentiation s = new FastExponentiation();
+        PowXN s = new PowXN();
 
         System.out.println(s.myPow(2, 10));                 // expect: 1024.0
         System.out.println(s.myPow(2, -2));                 // expect: 0.25

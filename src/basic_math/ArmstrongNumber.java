@@ -1,8 +1,8 @@
 package basic_math;
 
-// Note: patterns/01-basic-math/digit-power-sum.md
+// Note: patterns/01-basic-math/armstrong-number.md
 // Run: click "Run" above main() (needs the Extension Pack for Java).
-public class DigitPowerSum {
+public class ArmstrongNumber {
 
     // Armstrong / narcissistic number
     public boolean isArmstrong(int n) {
@@ -18,7 +18,7 @@ public class DigitPowerSum {
     }
 
     public static void main(String[] args) {
-        DigitPowerSum s = new DigitPowerSum();
+        ArmstrongNumber s = new ArmstrongNumber();
         int[] tests = { 153, 5, 9474, 123, 0 };   // edge cases from the note
         for (int n : tests) {
             System.out.println(n + " -> " + s.isArmstrong(n));

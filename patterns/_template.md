@@ -1,30 +1,55 @@
-# <Pattern Name>
+# <Problem title> · <source, e.g. LC 50>
 
-> **When I reach for it** — <the trigger / structural tell>
+`solved <date> · review <d1> → <d2> → <d3>`
+
+> **Pattern** — <name>
+> **Reach for it when** — <the trigger / structural tell>
 > **Core move** — <the recurrence / trick in one line>
 
 ---
 
-## <Problem title> · <source, e.g. LC 9>
-
-`solved <date> · review <d1> → <d2> → <d3>`
-
 **Problem.** <1–2 line restatement, in my own words>
 
-**How I solved it.** <the idea / approach I took>
+---
 
-**My code**
+**How my thinking went.**
+
+1. **First instinct (brute).** <the obvious idea I started with — e.g. "just multiply x by itself n times">
+
+2. **The insight.** <what made me go faster — e.g. "n even → square x, halve n; n odd → peel one x off">
+
+3. **Trap I hit here →** <what broke at this step> **→ fix:** <how I patched it>
+
+4. **Trap I hit here →** <the next thing that broke, e.g. double precision> **→ fix:** <the fix>
+
+5. **Landed on.** <the final shape of the logic>
+
+---
+
+**See it on a testcase.**
+
+```
+<a concrete example, columns ALIGNED, arrows showing the move>
+<pick a case that exposes the trick; add the edge/trap case if that's the lesson>
+```
+
+---
+
+**My code** — runnable: [`src/<topic>/<ClassName>.java`](../../src/<topic>/<ClassName>.java)
 
 ```java
 <the code I actually wrote>
 ```
 
-**🐞 Where I slipped → fix.**
-- <the mistake I made in the logic and how I corrected it>
-- <write "— clean run this time" if there was none>
+---
 
-**Why it works.**
-<short reasoning — add an ASCII trace in a fenced block only if the mechanism is invisible>
+**Traps that bit me (quick ref).**
+
+- <one scannable line per real trap — overflow on `-n`, `double` rounding, off-by-one…>
+
+- <"— clean run this time" if there was none>
+
+---
 
 `Time O(?) · Space O(?)` — edge cases: <the ones that actually bite>
 
@@ -34,7 +59,3 @@
 - [LC ## · name](url) — <relation>
 
 </details>
-
----
-
-<!-- next problem under the SAME pattern goes here as another "## ..." block -->

@@ -1,8 +1,8 @@
 package basic_math;
 
-// Note: patterns/01-basic-math/reverse-number.md
+// Note: patterns/01-basic-math/palindrome-number.md
 // Run: click "Run" above main() (needs the Extension Pack for Java).
-public class ReverseNumber {
+public class PalindromeNumber {
 
     // LC 9 · Palindrome Number
     public boolean isPalindrome(int n) {
@@ -15,7 +15,7 @@ public class ReverseNumber {
     }
 
     public static void main(String[] args) {
-        ReverseNumber s = new ReverseNumber();
+        PalindromeNumber s = new PalindromeNumber();
         int[] tests = { 121, 10, 0, -121 };     // edge cases from the note
         for (int n : tests) {
             System.out.println(n + " -> " + s.isPalindrome(n));

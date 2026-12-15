@@ -1,8 +1,8 @@
 package recursion;
 
-// Note: patterns/03-recursion/linear-recursion.md
+// Note: patterns/03-recursion/factorial.md
 // Run: click "Run" above main() (needs the Extension Pack for Java).
-public class LinearRecursion {
+public class Factorial {
 
     // Factorial: f(n) = n * f(n-1)
     public int factorial(int n) {
@@ -11,7 +11,7 @@ public class LinearRecursion {
     }
 
     public static void main(String[] args) {
-        LinearRecursion s = new LinearRecursion();
+        Factorial s = new Factorial();
         int[] tests = { 4, 0, 1, 5 };      // 13 overflows int (see note)
         for (int n : tests) {
             System.out.println(n + "! = " + s.factorial(n));
